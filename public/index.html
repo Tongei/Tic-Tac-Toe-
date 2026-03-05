@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Tic Tac Toe 10x10</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="lobby" class="card">
+        <h1>Tic Tac Toe Online</h1>
+        <p class="muted">Choose mode and board size before creating a room.</p>
+
+        <div class="settings">
+          <label>
+            Game mode
+            <select id="modeSelect">
+              <option value="ENDLESS">Endless (score every 5-in-a-row)</option>
+              <option value="ONE_WIN">One Win (first 5-in-a-row ends game)</option>
+            </select>
+          </label>
+          <label>
+            Board size
+            <select id="sizeSelect">
+              <option value="10">10x10</option>
+              <option value="20">20x20</option>
+              <option value="30">30x30</option>
+              <option value="50">50x50 (largest)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lobby-actions">
+          <button id="createBtn" class="btn primary">Create Room</button>
+          <div class="join-group">
+            <input id="roomInput" type="text" maxlength="8" placeholder="Enter room code" />
+            <button id="joinBtn" class="btn">Join Room</button>
+          </div>
+        </div>
+        <p id="lobbyMessage" class="message"></p>
+      </section>
+
+      <section id="game" class="card hidden">
+        <header class="game-header">
+          <div>
+            <h2>Room: <span id="roomCodeText">-</span></h2>
+            <p id="youAreText" class="muted"></p>
+          </div>
+          <button id="copyLinkBtn" class="btn">Copy Invite Link</button>
+        </header>
+
+        <div class="status-grid">
+          <div class="status-box">
+            <strong>Turn</strong>
+            <p id="turnText">-</p>
+          </div>
+          <div class="status-box">
+            <strong>Scores</strong>
+            <p id="scoreText">X: 0 | O: 0</p>
+          </div>
+          <div class="status-box">
+            <strong>Players</strong>
+            <p id="connectionText">X: offline | O: offline</p>
+          </div>
+          <div class="status-box">
+            <strong>Game</strong>
+            <p id="gameText">In progress</p>
+          </div>
+          <div class="status-box">
+            <strong>Settings</strong>
+            <p id="settingsText">Mode: - | Board: -</p>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board" aria-label="Game board"></div>
+        </div>
+
+        <p id="gameMessage" class="message"></p>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="./client.js"></script>
+  </body>
+</html>

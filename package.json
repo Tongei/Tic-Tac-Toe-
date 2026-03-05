@@ -1,0 +1,21 @@
+{
+  "name": "online-tic-10x10",
+  "version": "1.0.0",
+  "description": "Online multiplayer Tic Tac Toe variant with 10x10 board and 5-in-a-row scoring",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "socket.io",
+    "multiplayer",
+    "tic-tac-toe",
+    "gomoku"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
